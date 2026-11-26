@@ -27,11 +27,11 @@ public class RabbitMqMandatoryDeliveryTest : FixtureBase
     }
 
     [Test]
-    public void MandatoryHeaderWithoutHandlerThrows()
+    public async Task MandatoryHeaderWithoutHandlerThrows()
     {
         var bus = StartOneWayClient(null);
 
-        Assert.ThrowsAsync<MandatoryDeliveryException>(async () =>
+        await Assert.ThrowsAsync<MandatoryDeliveryException>(async () =>
         {
             await bus.Advanced.Routing.Send(_noneExistingQueueName, "I'm mandatory", new Dictionary<string, string>
             {

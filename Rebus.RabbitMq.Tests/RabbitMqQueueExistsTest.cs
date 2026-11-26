@@ -31,7 +31,7 @@ public class RabbitMqQueueExistsTest : FixtureBase
         var queueName = TestConfig.GetName("non-existing-queue");
         await RabbitMqTransportFactory.DeleteQueue(queueName);
 
-        Assert.ThrowsAsync<RebusApplicationException>(() => _bus.Advanced.Routing.Send(queueName, "hej"));
+        await Assert.ThrowsAsync<RebusApplicationException>(() => _bus.Advanced.Routing.Send(queueName, "hej"));
     }
 
     [Test]
@@ -40,7 +40,7 @@ public class RabbitMqQueueExistsTest : FixtureBase
         var queueName = TestConfig.GetName("non-existing-queue");
         await RabbitMqTransportFactory.DeleteQueue(queueName);
         
-        Assert.ThrowsAsync<RebusApplicationException>(() => _bus.Advanced.Routing.Send(queueName, "hej"));
+        await Assert.ThrowsAsync<RebusApplicationException>(() => _bus.Advanced.Routing.Send(queueName, "hej"));
 
         await RabbitMqTransportFactory.CreateQueue(queueName);
         

@@ -200,7 +200,9 @@
 ## 10.1.2
 * Fixed RabbitMQ publisher confirms to run concurrently within transactions and correctly honor the configured confirmation timeout - thanks [zlepper]
 
-
+## 11.0.0
+* Add .NET 11 as compilation target
+* Update RabbitMq.Client dependency to 7.3.0
 
 ---
 

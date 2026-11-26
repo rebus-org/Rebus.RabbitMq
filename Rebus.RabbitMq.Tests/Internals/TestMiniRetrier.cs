@@ -26,7 +26,7 @@ public class TestMiniRetrier : FixtureBase
     {
         var counter = 0;
 
-        var ex = Assert.ThrowsAsync<ArgumentException>(async () => await MiniRetrier.ExecuteAsync(3, async () =>
+        var ex = await Assert.ThrowsAsync<ArgumentException>(async () => await MiniRetrier.ExecuteAsync(3, async () =>
         {
             counter++;
             throw new ArgumentException("oh no!");

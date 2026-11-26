@@ -47,9 +47,9 @@ public class PublisherConfirmsTimeoutIsHonoured : FixtureBase
 
             Assert.That(winner, Is.SameAs(send), "The send did not fail within 30 s - the publisher confirms timeout was not honoured");
 
-            var exception = Assert.ThrowsAsync<RebusApplicationException>(async () => await send);
+            var exception = await Assert.ThrowsAsync<RebusApplicationException>(async () => await send);
             Console.WriteLine($"Send failed after {stopwatch.Elapsed.TotalSeconds:0.0} s: {exception}");
-            Assert.That(exception.Message, Does.Contain("confirm"));
+            Assert.That(exception!.Message, Does.Contain("confirm"));
         }
         finally
         {
